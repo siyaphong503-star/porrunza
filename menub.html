@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>RUN FAST FOOD</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#0b0b0b;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+}
+
+/* App */
+.app{
+    width:100%;
+    max-width:420px;
+    min-height:100vh;
+    padding:18px 14px 40px;
+}
+
+/* Header */
+.app-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:16px;
+}
+
+.app-header h1{
+    font-size:22px;
+    font-weight:800;
+    color:#ff7a00;
+}
+
+.cart-btn{
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    background:#ff7a00;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#000;
+}
+
+/* Back button */
+.back-btn{
+    position:fixed;
+    top:16px;
+    left:16px;
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:#1a1a1a;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#ff7a00;
+    font-size:18px;
+    z-index:999;
+    text-decoration:none;
+}
+
+/* Section */
+.section-title{
+    margin:18px 0 10px;
+    font-size:16px;
+    font-weight:700;
+    color:#ff9a4f;
+}
+
+/* Slider */
+.slider{
+    display:flex;
+    gap:14px;
+    overflow-x:auto;
+}
+.slider::-webkit-scrollbar{display:none}
+
+.slide-card{
+    min-width:160px;
+    background:#141414;
+    border-radius:18px;
+    overflow:hidden;
+}
+.slide-card img{
+    width:100%;
+    height:110px;
+    object-fit:cover;
+}
+.slide-info{padding:10px}
+
+/* Menu */
+.menu-item{
+    background:#141414;
+    border-radius:16px;
+    padding:12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:12px;
+}
+
+.menu-left{
+    display:flex;
+    gap:12px;
+    align-items:center;
+}
+
+.menu-img{
+    width:70px;
+    height:70px;
+    border-radius:12px;
+    object-fit:cover;
+}
+
+.select-btn{
+    background:#ff7a00;
+    border:none;
+    border-radius:50px;
+    padding:8px 14px;
+    font-weight:700;
+}
+
+/* Toast */
+.toast{
+    position:fixed;
+    left:50%;
+    bottom:30px;
+    transform:translateX(-50%);
+    background:#ff7a00;
+    color:#000;
+    padding:12px 20px;
+    border-radius:18px;
+    opacity:0;
+    transition:.3s;
+}
+.menu-info h3{
+    font-size:16px;
+    font-weight:700;
+    color:#ffffff;
+    margin-bottom:4px;
+}
+
+.menu-info p{
+    font-size:14px;
+    font-weight:600;
+    color:#ff7a00;
+}
+
+.toast.show{opacity:1}
+</style>
+</head>
+
+<body>
+
+<!-- ปุ่มกลับ -->
+<a href="index.html" class="back-btn">
+    <i class="fa-solid fa-arrow-left"></i>
+</a>
+
+<div class="app">
+
+    <div class="app-header">
+        <h1>RUN FAST FOOD</h1>
+        <a href="cart.html" class="cart-btn">
+            <i class="fa-solid fa-cart-shopping"></i>
+        </a>
+    </div>
+
+  <div class="section-title">🔥 เมนูขายดี</div>
+    <div class="slider">
+        <div class="slide-card">
+            <img src="image/krapao111.png">
+            <div class="slide-info">
+                <h4>กระเพราหมูสับ</h4>
+                <span>35 บาท</span>
+            </div>
+        </div>
+        <div class="slide-card">
+            <img src="image/taly3.png">
+            <div class="slide-info">
+                <h4>กระเพราทะเลรวม</h4>
+                <span>45 บาท</span>
+            </div>
+        </div>
+        <div class="slide-card">
+            <img src="image/kjj.png">
+            <div class="slide-info">
+                <h4>ข้าวไข่เจียว</h4>
+                <span>30 บาท</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu List -->
+    <div class="section-title">🍽 เมนูทั้งหมด</div>
+
+    <div class="menu-item">
+    <div class="menu-left">
+        <img src="image/krapao111.png" class="menu-img" alt="กระเพราหมูสับ">
+        <div class="menu-info">
+            <h3>กระเพราหมูสับ</h3>
+            <p>ราคา 35 บาท</p>
+        </div>
+    </div>
+    <a href="smenu.html">
+    <button class="select-btn"
+onclick="selectMenu(
+    'กระเพราหมูสับ',
+    35,
+    'image/krapao111.png'
+)">
+เลือก
+</button>
+
+</a>
+
+</div>
+
+<div class="menu-item">
+    <div class="menu-left">
+        <img src="image/mutodd.png" class="menu-img" alt="ข้าวหมูทอด">
+        <div class="menu-info">
+            <h3>ข้าวหมูทอด</h3>
+            <p>ราคา 40 บาท</p>
+        </div>
+    </div>
+    <a href="smenu.html">
+    <button class="select-btn"
+onclick="selectMenu(
+    'ข้าวหมูทอด',
+    35,
+    'image/mutodd.png'
+)">
+เลือก
+</button>
+
+</a>
+    
+    
+    
+</div>
+
+<div class="menu-item">
+    <div class="menu-left">
+        <img src="image/taly3.png" class="menu-img" alt="กระเพราทะเลรวม">
+        <div class="menu-info">
+            <h3>กระเพราทะเลรวม</h3>
+            <p>ราคา 45 บาท</p>
+        </div>
+    </div>
+    <button class="select-btn">เลือก</button>
+</div>
+
+<div class="menu-item">
+    <div class="menu-left">
+        <img src="image/kaiwan.png" class="menu-img" alt="ข้าวไก่หวาน">
+        <div class="menu-info">
+            <h3>ข้าวไก่หวาน</h3>
+            <p>ราคา 40 บาท</p>
+        </div>
+    </div>
+    <button class="select-btn">เลือก</button>
+</div>
+
+<div class="menu-item">
+    <div class="menu-left">
+        <img src="image/kk.png" class="menu-img" alt="ข้าวเครื่องเเกงหมู">
+        <div class="menu-info">
+            <h3>ข้าวเครื่องเเกงหมู</h3>
+            <p>ราคา 40 บาท</p>
+        </div>
+    </div>
+    <button class="select-btn">เลือก</button>
+</div>
+
+<div class="menu-item">
+    <div class="menu-left">
+        <img src="image/kkai.png" class="menu-img" alt="ข้าวเครื่องเเกงไก่">
+        <div class="menu-info">
+            <h3>ข้าวเครื่องเเกงไก่</h3>
+            <p>ราคา 40 บาท</p>
+        </div>
+    </div>
+    <button class="select-btn">เลือก</button>
+</div>
+
+<div class="menu-item">
+    <div class="menu-left">
+        <img src="image/suky.png" class="menu-img" alt="สุกี้หมู">
+        <div class="menu-info">
+            <h3>สุกี้หมู</h3>
+            <p>ราคา 40 บาท</p>
+        </div>
+    </div>
+    <button class="select-btn">เลือก</button>
+</div>
+
+<div class="menu-item">
+    <div class="menu-left">
+        <img src="image/bn.png" class="menu-img" alt="มาม่าผัด">
+        <div class="menu-info">
+            <h3>มาม่าผัด</h3>
+            <p>ราคา 40 บาท</p>
+        </div>
+    </div>
+    <button class="select-btn">เลือก</button>
+</div>
+
+<div class="menu-item">
+    <div class="menu-left">
+        <img src="image/kjj.png" class="menu-img" alt="ข้าวไข่เจียว">
+        <div class="menu-info">
+            <h3>ข้าวไข่เจียว</h3>
+            <p>ราคา 30 บาท</p>
+        </div>
+    </div>
+    <button class="select-btn">เลือก</button>
+</div>
+
+<div class="menu-item">
+    <div class="menu-left">
+        <img src="image/kka.png" class="menu-img" alt="ข้าวไข่ข้น">
+        <div class="menu-info">
+            <h3>ข้าวไข่ข้น</h3>
+            <p>ราคา 30 บาท</p>
+        </div>
+    </div>
+    <button class="select-btn">เลือก</button>
+</div>
+
+<div class="menu-item">
+    <div class="menu-left">
+        <img src="image/kjjj.png" class="menu-img" alt="ไข่เจียว">
+        <div class="menu-info">
+            <h3>ไข่เจียว</h3>
+            <p>ราคา 10 บาท</p>
+        </div>
+    </div>
+    <button class="select-btn">เลือก</button>
+</div>
+
+<div class="menu-item">
+    <div class="menu-left">
+        <img src="image/kd.png" class="menu-img" alt="ไข่ดาว">
+        <div class="menu-info">
+            <h3>ไข่ดาว</h3>
+            <p>ราคา 10 บาท</p>
+        </div>
+    </div>
+    <button class="select-btn">เลือก</button>
+</div>
+    </div>
+
+</div>
+
+<div class="toast" id="toast">เพิ่มลงตะกร้าแล้ว 🛒</div>
+
+<script>
+const toast = document.getElementById('toast');
+document.querySelectorAll('.select-btn').forEach(btn=>{
+    btn.onclick=()=>{
+        toast.classList.add('show');
+        setTimeout(()=>toast.classList.remove('show'),1000);
+    }
+});
+</script>
+
+</body>
+</html>

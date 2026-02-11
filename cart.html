@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ตะกร้าสินค้า | RUN FAST FOOD</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+/* ================== BODY (เหมือนหน้าอื่น) ================== */
+body{
+    font-family:'Inter',sans-serif;
+    background:#0b0b0b;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+}
+
+/* ================== APP (ขนาดเดียวกับ menub) ================== */
+.app{
+    max-width:420px;
+    width:100%;
+    min-height:100vh;
+    padding:18px 14px 90px;
+}
+
+/* ================== Header ================== */
+.header{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:20px;
+}
+
+.back-btn{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:#1a1a1a;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#ff7a00;
+    cursor:pointer;
+}
+
+.header h1{
+    font-size:20px;
+    font-weight:800;
+    color:#ff7a00;
+}
+
+/* ================== Cart item ================== */
+.cart-item{
+    background:#141414;
+    border-radius:18px;
+    padding:12px;
+    display:flex;
+    gap:12px;
+    margin-bottom:12px;
+    box-shadow:0 6px 18px rgba(0,0,0,.6);
+}
+
+.cart-item img{
+    width:72px;
+    height:72px;
+    border-radius:12px;
+    object-fit:cover;
+}
+
+.cart-info{
+    flex:1;
+}
+
+.cart-info h3{
+    font-size:15px;
+    font-weight:600;
+}
+
+.cart-info p{
+    font-size:13px;
+    color:#ff9a4f;
+    margin-top:4px;
+}
+
+/* ================== qty ================== */
+.qty-box{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-top:8px;
+}
+
+.qty-btn{
+    width:26px;
+    height:26px;
+    border-radius:50%;
+    border:none;
+    background:#ff7a00;
+    color:#000;
+    font-weight:800;
+    cursor:pointer;
+}
+
+.remove-btn{
+    background:none;
+    border:none;
+    color:#ff5555;
+    font-size:14px;
+    cursor:pointer;
+    margin-top:6px;
+}
+
+/* ================== Footer (เหมือนหน้าอื่น) ================== */
+.footer{
+    position:fixed;
+    bottom:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:100%;
+    max-width:420px;
+    background:#0f0f0f;
+    padding:14px;
+    border-top:1px solid rgba(255,122,0,.2);
+}
+
+.total{
+    display:flex;
+    justify-content:space-between;
+    font-size:16px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.checkout-btn{
+    width:100%;
+    padding:14px;
+    background:#ff7a00;
+    border:none;
+    border-radius:16px;
+    font-size:16px;
+    font-weight:800;
+    cursor:pointer;
+    color:#000;
+}
+
+/* ================== empty ================== */
+.empty{
+    text-align:center;
+    margin-top:60px;
+    color:#777;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Header -->
+    <div class="header">
+        <div class="back-btn" onclick="goBack()">
+            <i class="fa-solid fa-arrow-left"></i>
+        </div>
+        <h1>ตะกร้าสินค้า</h1>
+    </div>
+
+    <!-- Cart List -->
+    <div id="cartList"></div>
+
+    <div class="empty" id="emptyText" style="display:none;">
+        🛒 ยังไม่มีสินค้าในตะกร้า
+    </div>
+
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    <div class="total">
+        <span>รวมทั้งหมด</span>
+        <span id="totalPrice">0 บาท</span>
+    </div>
+    <button class="checkout-btn" onclick="goToPayment()">
+        สั่งอาหาร
+    </button>
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+const cartList = document.getElementById('cartList');
+const totalPrice = document.getElementById('totalPrice');
+const emptyText = document.getElementById('emptyText');
+
+function goBack(){
+    window.location.href = "menub.html";
+}
+
+function renderCart(){
+    cartList.innerHTML = '';
+    let total = 0;
+
+    if(cart.length === 0){
+        emptyText.style.display = 'block';
+        totalPrice.textContent = '0 บาท';
+        return;
+    }
+
+    emptyText.style.display = 'none';
+
+    cart.forEach((item, index)=>{
+        total += item.price * item.qty;
+
+        cartList.innerHTML += `
+        <div class="cart-item">
+            <img src="${item.image}">
+            <div class="cart-info">
+                <h3>${item.name}</h3>
+                <p>${item.price} บาท</p>
+
+                <div class="qty-box">
+                    <button class="qty-btn" onclick="changeQty(${index},-1)">-</button>
+                    <span>${item.qty}</span>
+                    <button class="qty-btn" onclick="changeQty(${index},1)">+</button>
+                </div>
+
+                <button class="remove-btn" onclick="removeItem(${index})">
+                    ลบรายการ
+                </button>
+            </div>
+        </div>`;
+    });
+
+    totalPrice.textContent = total + ' บาท';
+    localStorage.setItem('cart', JSON.stringify(cart));
+}
+
+function changeQty(index, val){
+    cart[index].qty += val;
+    if(cart[index].qty <= 0){
+        cart.splice(index,1);
+    }
+    renderCart();
+}
+
+function removeItem(index){
+    cart.splice(index,1);
+    renderCart();
+}
+
+renderCart();
+
+function goToPayment(){
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    if(cart.length === 0){
+        alert('ยังไม่มีสินค้าในตะกร้า');
+        return;
+    }
+    window.location.href = 'chumra.html';
+}
+</script>
+
+</body>
+</html>

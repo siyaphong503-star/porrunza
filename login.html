@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ตกลง | RUN FAST FOOD</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#0b0b0b;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+}
+
+.app{
+    max-width:420px;
+    width:100%;
+    min-height:100vh;
+    padding:18px 14px 40px;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:22px;
+}
+
+.header h1{
+    font-size:20px;
+    font-weight:800;
+    color:#ff7a00;
+}
+
+.card{
+    background:#141414;
+    border-radius:22px;
+    padding:18px;
+    box-shadow:0 14px 36px rgba(0,0,0,.8);
+}
+
+.card h2{
+    font-size:17px;
+    font-weight:800;
+    color:#ff9a4f;
+    margin-bottom:14px;
+}
+
+label{
+    font-size:14px;
+    font-weight:700;
+    margin-bottom:6px;
+    display:block;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border-radius:14px;
+    border:none;
+    background:#1e1e1e;
+    color:#fff;
+    margin-bottom:14px;
+    font-size:14px;
+}
+
+input[readonly]{
+    background:#222;
+    color:#ff9a4f;
+}
+
+.btn{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:18px;
+    font-size:16px;
+    font-weight:900;
+    background:#ff7a00;
+    color:#000;
+    cursor:pointer;
+    margin-top:6px;
+}
+
+.receipt{
+    margin-top:20px;
+    background:#0f0f0f;
+    border:2px dashed rgba(255,122,0,.6);
+    border-radius:18px;
+    padding:16px;
+    display:none;
+}
+
+.receipt h3{
+    text-align:center;
+    color:#ff7a00;
+    margin-bottom:12px;
+}
+
+.receipt p{
+    font-size:14px;
+    margin-bottom:6px;
+}
+
+.back{
+    display:block;
+    margin-top:18px;
+    text-align:center;
+    color:#ff9a4f;
+    text-decoration:none;
+    font-weight:700;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <div class="header">
+        <h1>RUN FAST FOOD</h1>
+        <i class="fa-solid fa-circle-check" style="color:#ff7a00;font-size:22px"></i>
+    </div>
+
+    <div class="card">
+        <h2>กรอกข้อมูลส่วนตัว</h2> <!-- ⭐ เปลี่ยนจาก ใบเสร็จ -->
+
+        <label>ชื่อลูกค้า</label>
+        <input type="text" id="customerName" placeholder="เช่น นายสมชาย ใจดี">
+
+        <!-- ⭐ เพิ่มเบอร์โทร -->
+        <label>เบอร์โทรศัพท์</label>
+        <input type="tel" id="customerPhone" placeholder="เช่น 0812345678">
+
+        <label>หมายเลขออเดอร์</label>
+        <input type="text" id="orderId" readonly>
+
+        <button class="btn" onclick="generateReceipt()">
+             ตกลง
+        </button>
+
+        <div class="receipt" id="receiptBox">
+            <h3>RUN FAST FOOD</h3>
+            <p><b>ลูกค้า:</b> <span id="rName"></span></p>
+            <p><b>เบอร์โทร:</b> <span id="rPhone"></span></p> <!-- ⭐ เพิ่ม -->
+            <p><b>ออเดอร์:</b> <span id="rOrder"></span></p>
+            <p><b>ยอดรวม:</b> <span id="rTotal"></span> บาท</p>
+            <p><b>วันที่:</b> <span id="rDate"></span></p>
+        </div>
+
+        <a href="index.html" class="back">← กลับไปเลือกอาหาร</a>
+    </div>
+
+</div>
+
+<script>
+let currentOrder = localStorage.getItem("orderNumber");
+if (!currentOrder) currentOrder = 1;
+else currentOrder = parseInt(currentOrder);
+
+document.getElementById("orderId").value = "R" + currentOrder;
+
+function generateReceipt(){
+    const name = document.getElementById("customerName").value;
+    const phone = document.getElementById("customerPhone").value;
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    if(!name || !phone || cart.length === 0){
+        alert("กรุณากรอกข้อมูลให้ครบ");
+        return;
+    }
+
+    let total = 0;
+    cart.forEach(i => total += i.price * i.qty);
+
+    document.getElementById("rName").innerText = name;
+    document.getElementById("rPhone").innerText = phone; // ⭐ เพิ่ม
+    document.getElementById("rOrder").innerText = "R" + currentOrder;
+    document.getElementById("rTotal").innerText = total;
+    document.getElementById("rDate").innerText =
+        new Date().toLocaleString("th-TH");
+
+    document.getElementById("receiptBox").style.display = "block";
+
+    currentOrder++;
+    if(currentOrder > 100) currentOrder = 1;
+    localStorage.setItem("orderNumber", currentOrder);
+}
+</script>
+
+</body>
+</html>

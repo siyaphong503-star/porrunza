@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ข้อมูลลูกค้า | RUN FAST FOOD</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Inter',sans-serif;
+  background:#111;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#fff;
+}
+.phone{
+  width:390px;
+  height:780px;
+  background:#000;
+  border-radius:36px;
+  padding:12px;
+  box-shadow:0 0 0 6px #222,0 20px 60px rgba(0,0,0,.8);
+  position:relative;
+}
+.phone::before{
+  content:'';
+  width:120px;
+  height:6px;
+  background:#333;
+  border-radius:10px;
+  position:absolute;
+  top:10px;
+  left:50%;
+  transform:translateX(-50%);
+}
+.app{
+  height:100%;
+  padding:20px 16px;
+}
+.back-btn{
+  position:absolute;
+  top:26px;
+  left:26px;
+  width:42px;
+  height:42px;
+  background:#1a1a1a;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#ff7a00;
+  cursor:pointer;
+}
+.header{
+  text-align:center;
+  margin-top:40px;
+  margin-bottom:24px;
+}
+.header h1{
+  color:#ff7a00;
+  font-size:22px;
+  font-weight:800;
+}
+.card{
+  background:#141414;
+  border-radius:22px;
+  padding:20px;
+}
+label{font-size:14px;opacity:.8}
+input{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:14px;
+  background:#1f1f1f;
+  color:#fff;
+  margin:6px 0 16px;
+}
+input[readonly]{background:#2a2a2a;color:#ff9a4f}
+.confirm-btn{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:16px;
+  background:#ff7a00;
+  color:#000;
+  font-weight:800;
+  cursor:pointer;
+}
+.loading-bg{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.7);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+.loading-box{
+  background:#141414;
+  padding:30px 40px;
+  border-radius:20px;
+  text-align:center;
+}
+.loader{
+  width:48px;
+  height:48px;
+  border:5px solid #333;
+  border-top:5px solid #ff7a00;
+  border-radius:50%;
+  margin:0 auto 14px;
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{100%{transform:rotate(360deg)}}
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+  <div class="app">
+
+    <div class="back-btn" onclick="history.back()">
+      <i class="fa-solid fa-arrow-left"></i>
+    </div>
+
+    <div class="header">
+      <h1>RUN FAST FOOD</h1>
+    </div>
+
+    <div class="card">
+      <h2>ข้อมูลลูกค้า</h2>
+
+      <label>ชื่อลูกค้า</label>
+      <input type="text" id="customerName" placeholder="เช่น สมชาย">
+
+      <label>หมายเลขออเดอร์</label>
+      <input type="text" id="orderId" readonly>
+
+      <label>เบอร์โทรศัพท์</label>
+      <input type="tel" id="phone" placeholder="เช่น 0999999999">
+
+      <button class="confirm-btn" id="submitBtn">ยืนยัน</button>
+    </div>
+
+  </div>
+</div>
+
+<div class="loading-bg" id="loading">
+  <div class="loading-box">
+    <div class="loader"></div>
+    <p>กำลังบันทึกข้อมูล...</p>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp } 
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+/* 🔥 Firebase Config */
+const firebaseConfig = {
+  apiKey: "API_KEY",
+  authDomain: "xxx.firebaseapp.com",
+  projectId: "xxx",
+  storageBucket: "xxx.appspot.com",
+  messagingSenderId: "xxx",
+  appId: "xxx"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+/* DOM */
+const nameInput = document.getElementById("customerName");
+const phoneInput = document.getElementById("phone");
+const orderInput = document.getElementById("orderId");
+const submitBtn = document.getElementById("submitBtn");
+const loading = document.getElementById("loading");
+
+/* Order ID */
+let count = Number(localStorage.getItem("orderCount") || 0) + 1;
+localStorage.setItem("orderCount", count);
+const orderId = "R" + Date.now();
+orderInput.value = orderId;
+
+/* Submit */
+submitBtn.addEventListener("click", async () => {
+  const name = nameInput.value.trim();
+  const phone = phoneInput.value.trim();
+
+  if (!name || !/^[0-9]{9,10}$/.test(phone)) {
+    alert("กรุณากรอกข้อมูลให้ถูกต้อง");
+    return;
+  }
+
+  loading.style.display = "flex";
+  submitBtn.disabled = true;
+
+  try {
+    await addDoc(collection(db, "orders"), {
+      customerName: name,
+      phone: phone,
+      orderId: orderId,
+      status: "new",
+      createdAt: serverTimestamp()
+    });
+
+    // ✅ บันทึกสำเร็จ → เด้งไปหน้า index
+    window.location.href = "index.html";
+
+  } catch (err) {
+    console.error(err);
+    alert("บันทึกข้อมูลไม่สำเร็จ");
+    loading.style.display = "none";
+    submitBtn.disabled = false;
+  }
+});
+localStorage.setItem("currentOrderId", orderId);
+
+</script>
+
+</body>
+</html>

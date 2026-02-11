@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>RUN FAST FOOD</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#0b0b0b;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+}
+
+.app{
+    max-width:420px;
+    width:100%;
+    min-height:100vh;
+    padding-bottom:120px;
+}
+
+.app-header{
+    position:sticky;
+    top:0;
+    z-index:99;
+    background:#0f0f0f;
+    padding:16px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 6px 20px rgba(0,0,0,.7);
+}
+
+.app-header h1{
+    font-size:20px;
+    font-weight:800;
+    color:#ff7a00;
+}
+
+.cart-btn{
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    background:#ff7a00;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#000;
+}
+
+.content{padding:16px}
+
+.card{
+    background:#141414;
+    border-radius:26px;
+    padding:16px;
+    box-shadow:0 14px 36px rgba(0,0,0,.8);
+}
+
+.card img{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+    border-radius:22px;
+}
+
+.card h2{
+    margin-top:16px;
+    font-size:22px;
+    font-weight:800;
+}
+
+.price{
+    margin-top:6px;
+    font-size:16px;
+    font-weight:700;
+    color:#ff9a4f;
+}
+
+.section{margin-top:22px}
+
+.section-title{
+    font-size:15px;
+    font-weight:700;
+    color:#ff9a4f;
+    margin-bottom:12px;
+}
+
+.option{
+    background:#1e1e1e;
+    border-radius:18px;
+    padding:14px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:10px;
+}
+
+.option label{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.option span{
+    font-weight:700;
+    color:#ff7a00;
+}
+
+.bottom-bar{
+    position:fixed;
+    bottom:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:100%;
+    max-width:420px;
+    background:#0f0f0f;
+    padding:16px;
+    box-shadow:0 -6px 20px rgba(0,0,0,.8);
+}
+
+.total{
+    display:flex;
+    justify-content:space-between;
+    font-size:17px;
+    font-weight:800;
+    margin-bottom:12px;
+}
+
+.btn{
+    width:100%;
+    padding:18px;
+    border:none;
+    border-radius:22px;
+    font-size:17px;
+    font-weight:900;
+    background:#ff7a00;
+    color:#000;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <div class="app-header">
+        <h1>RUN FAST FOOD</h1>
+        <a href="cart.html" class="cart-btn">
+            <i class="fa-solid fa-cart-shopping"></i>
+        </a>
+    </div>
+
+    <div class="content">
+
+        <div class="card">
+            <img src="image/krapao111.png">
+            <h2>กระเพราหมูสับ</h2>
+            <div class="price">ราคาเริ่มต้น 35 บาท</div>
+
+            <div class="section">
+                <div class="section-title">🍳 เลือกปริมาณ</div>
+
+                <div class="option">
+                    <label>
+                        <input type="radio" name="size" checked>
+                        ธรรมดา
+                    </label>
+                    <span>+0</span>
+                </div>
+
+                <div class="option">
+                    <label>
+                        <input type="radio" name="size">
+                        พิเศษ
+                    </label>
+                    <span>+20</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">➕ ตัวเลือกเสริม</div>
+
+                <div class="option">
+                    <label>
+                        <input type="checkbox">
+                        ไข่ดาว
+                    </label>
+                    <span>+10</span>
+                </div>
+
+                <div class="option">
+                    <label>
+                        <input type="checkbox">
+                        ไข่เจียว
+                    </label>
+                    <span>+15</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="bottom-bar">
+    <div class="total">
+        <span>รวมทั้งหมด</span>
+        <span id="total">50 บาท</span>
+    </div>
+    <button class="btn" onclick="addToCart()">🚀 ยืนยันลงตะกร้า</button>
+</div>
+
+<script>
+function addToCart(){
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    cart.push({
+        name: 'กระเพราหมูสับ',
+        price: 50,
+        qty: 1,
+        image: 'image/krapao111.png'
+    });
+
+    localStorage.setItem('cart', JSON.stringify(cart));
+    window.location.href = 'cart.html';
+    const name = localStorage.getItem('menuName');
+const price = localStorage.getItem('menuPrice');
+const img = localStorage.getItem('menuImg');
+
+/* ใส่ค่าเข้า HTML */
+document.querySelector('.card h2').innerText = name;
+document.querySelector('.price').innerText =
+    'ราคาเริ่มต้น ' + price + ' บาท';
+document.querySelector('.card img').src = img;
+</script>
+</body>
+}
+
+
+</script>
+
+</body>
+</html>

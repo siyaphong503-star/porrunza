@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ชำระเงิน | RUN FAST FOOD</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#111;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+}
+
+/* ===== Phone Frame ===== */
+.phone{
+    width:390px;
+    height:780px;
+    background:#000;
+    border-radius:36px;
+    padding:12px;
+    box-shadow:
+        0 0 0 6px #222,
+        0 20px 60px rgba(0,0,0,.8);
+    position:relative;
+}
+
+/* Speaker */
+.phone::before{
+    content:'';
+    width:120px;
+    height:6px;
+    background:#333;
+    border-radius:10px;
+    position:absolute;
+    top:10px;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+/* ===== App ===== */
+.app{
+    width:100%;
+    height:100%;
+    padding:20px 16px 40px;
+    overflow-y:auto;
+}
+
+/* ===== Header ===== */
+.header{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:18px;
+}
+
+.back-btn{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:#1a1a1a;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#ff7a00;
+    cursor:pointer;
+}
+
+.header h1{
+    font-size:20px;
+    font-weight:800;
+    color:#ff7a00;
+}
+
+/* ===== Card ===== */
+.card{
+    background:#141414;
+    border-radius:22px;
+    padding:16px;
+    box-shadow:0 12px 30px rgba(0,0,0,.7);
+    margin-bottom:16px;
+}
+
+.card h2{
+    font-size:16px;
+    font-weight:800;
+    color:#ff9a4f;
+    margin-bottom:12px;
+}
+
+/* ===== Order List ===== */
+.order-item{
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+    margin-bottom:8px;
+}
+
+.order-item span:last-child{
+    color:#ff9a4f;
+}
+
+/* ===== QR ===== */
+.qr-box{
+    text-align:center;
+}
+
+.qr-box img{
+    width:200px;
+    border-radius:16px;
+    margin:12px 0;
+    box-shadow:0 8px 24px rgba(255,122,0,.5);
+}
+
+/* ===== Total ===== */
+.total{
+    display:flex;
+    justify-content:space-between;
+    font-size:18px;
+    font-weight:800;
+    margin-top:12px;
+}
+
+/* ===== Button ===== */
+.btn{
+    width:100%;
+    margin-top:16px;
+    padding:16px;
+    border:none;
+    border-radius:20px;
+    font-size:16px;
+    font-weight:800;
+    background:linear-gradient(180deg,#ff9a4f,#ff7a00);
+    color:#000;
+    cursor:pointer;
+    box-shadow:0 10px 26px rgba(255,122,0,.55);
+}
+
+.btn:active{
+    transform:scale(.98);
+}
+
+/* ===== Status ===== */
+.status{
+    text-align:center;
+    font-size:14px;
+    color:#aaa;
+    margin-top:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+<div class="app">
+
+    <!-- Header -->
+    <div class="header">
+        <div class="back-btn" onclick="window.location.href='cart.html'">
+    <i class="fa-solid fa-arrow-left"></i>
+</div>
+        <h1>ชำระเงิน</h1>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="card">
+        <h2>📦 สรุปรายการอาหาร</h2>
+        <div id="orderList"></div>
+        <div class="total">
+            <span>รวมทั้งหมด</span>
+            <span id="totalPrice">0 บาท</span>
+        </div>
+    </div>
+
+    <!-- QR -->
+    <div class="card qr-box">
+        <h2>📲 สแกนเพื่อชำระเงิน</h2>
+        <img src="image/QR_code.png" alt="QR Code">
+        <div class="status">รองรับ PromptPay / Mobile Banking</div>
+    </div>
+
+    <button class="btn" onclick="confirmPayment()">
+        ✅ ชำระเงินเรียบร้อย
+    </button>
+
+</div>
+</div>
+
+<script>
+const cart = JSON.parse(localStorage.getItem('cart')) || [];
+const orderList = document.getElementById('orderList');
+const totalPrice = document.getElementById('totalPrice');
+
+let total = 0;
+
+if(cart.length === 0){
+    orderList.innerHTML = '<p style="color:#777">ไม่มีรายการอาหาร</p>';
+}else{
+    cart.forEach(item=>{
+        const itemTotal = item.price * item.qty;
+        total += itemTotal;
+
+        orderList.innerHTML += `
+            <div class="order-item">
+                <span>${item.name} x ${item.qty}</span>
+                <span>${itemTotal} บาท</span>
+            </div>
+        `;
+    });
+}
+
+totalPrice.textContent = total + ' บาท';
+
+function confirmPayment(){
+    alert('ขอบคุณสำหรับการสั่งอาหาร 🎉');
+    localStorage.removeItem('cart');
+    window.location.href = 'menub.html';
+}
+</script>
+
+</body>
+</html>

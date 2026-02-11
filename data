@@ -1,0 +1,15 @@
+users
+ └── userid
+      ├── name
+      └── phone
+
+orders
+ └── auto-id
+      ├── orderNo
+      ├── userId
+      ├── name
+      ├── phone
+      ├── items
+      ├── total
+      ├── status
+      └── createdAt
